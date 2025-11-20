@@ -15,9 +15,7 @@
       --border: #1f2937;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -26,24 +24,17 @@
       align-items: center;
       justify-content: center;
       background: radial-gradient(circle at top, #1e293b 0, #020617 55%);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text",
-        "Segoe UI", system-ui, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
       color: var(--text);
     }
 
-    .app {
-      width: 100%;
-      max-width: 480px;
-      padding: 24px;
-    }
+    .app { width: 100%; max-width: 480px; padding: 24px; }
 
     .card {
       background: linear-gradient(135deg, #020617 0, #020617 55%, #030712 100%);
       border-radius: 24px;
       padding: 24px 20px 20px;
-      box-shadow:
-        0 18px 60px rgba(0, 0, 0, 0.6),
-        0 0 0 1px rgba(15, 23, 42, 0.9);
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(15, 23, 42, 0.9);
       border: 1px solid rgba(148, 163, 184, 0.15);
       position: relative;
       overflow: hidden;
@@ -60,10 +51,7 @@
       mix-blend-mode: screen;
     }
 
-    .card-inner {
-      position: relative;
-      z-index: 1;
-    }
+    .card-inner { position: relative; z-index: 1; }
 
     .tag {
       display: inline-flex;
@@ -87,17 +75,9 @@
       box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.18);
     }
 
-    h1 {
-      margin: 14px 0 4px;
-      font-size: 24px;
-      letter-spacing: -0.03em;
-    }
+    h1 { margin: 14px 0 4px; font-size: 24px; letter-spacing: -0.03em; }
 
-    .subtitle {
-      margin: 0 0 18px;
-      font-size: 13px;
-      color: var(--muted);
-    }
+    .subtitle { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
 
     .suggestion-card {
       margin: 10px 0 18px;
@@ -119,22 +99,11 @@
       color: var(--muted);
     }
 
-    .suggestion-text {
-      font-size: 17px;
-      font-weight: 500;
-      line-height: 1.4;
-    }
+    .suggestion-text { font-size: 17px; font-weight: 500; line-height: 1.4; }
 
-    .suggestion-meta {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .suggestion-meta { font-size: 12px; color: var(--muted); }
 
-    .buttons {
-      display: flex;
-      gap: 10px;
-      margin-top: 4px;
-    }
+    .buttons { display: flex; gap: 10px; margin-top: 4px; }
 
     button {
       font-family: inherit;
@@ -147,11 +116,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition:
-        transform 0.1s ease,
-        box-shadow 0.12s ease,
-        background 0.12s ease,
-        opacity 0.12s ease;
+      transition: transform 0.1s ease, box-shadow 0.12s ease, background 0.12s ease, opacity 0.12s ease;
       white-space: nowrap;
     }
 
@@ -160,23 +125,12 @@
       background: linear-gradient(135deg, #38bdf8, #22c55e);
       color: #020617;
       font-weight: 600;
-      box-shadow:
-        0 12px 30px rgba(56, 189, 248, 0.4),
-        0 0 0 1px rgba(15, 23, 42, 0.3);
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.4), 0 0 0 1px rgba(15, 23, 42, 0.3);
     }
 
     .primary-btn:hover {
       transform: translateY(-1px);
-      box-shadow:
-        0 14px 36px rgba(56, 189, 248, 0.45),
-        0 0 0 1px rgba(15, 23, 42, 0.4);
-    }
-
-    .primary-btn:active {
-      transform: translateY(0);
-      box-shadow:
-        0 8px 20px rgba(56, 189, 248, 0.3),
-        0 0 0 1px rgba(15, 23, 42, 0.4);
+      box-shadow: 0 14px 36px rgba(56, 189, 248, 0.45), 0 0 0 1px rgba(15, 23, 42, 0.4);
     }
 
     .secondary-btn {
@@ -193,48 +147,8 @@
       color: #e5e7eb;
     }
 
-    .secondary-btn:active {
-      transform: translateY(0);
-      opacity: 0.9;
-    }
-
-    .hint {
-      margin-top: 14px;
-      font-size: 11px;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      opacity: 0.9;
-    }
-
-    .hint-dot {
-      width: 4px;
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.9);
-    }
-
     @media (max-width: 480px) {
-      .card {
-        padding: 20px 16px 18px;
-      }
-
-      h1 {
-        font-size: 21px;
-      }
-
-      .suggestion-text {
-        font-size: 16px;
-      }
-
-      .buttons {
-        flex-direction: column;
-      }
-
-      .secondary-btn {
-        justify-content: center;
-      }
+      .buttons { flex-direction: column; }
     }
   </style>
 </head>
@@ -249,169 +163,83 @@
         </div>
 
         <h1>what should i do now?</h1>
-        <p class="subtitle">
-          one small, reasonable suggestion at a time when your brain refuses to pick.
-        </p>
+        <p class="subtitle">one tiny step. zero thinking required.</p>
 
         <div class="suggestion-card">
           <div class="suggestion-label">next tiny step</div>
-          <div id="suggestion" class="suggestion-text">
-            click the button and let this page decide for you.
-          </div>
+          <div id="suggestion" class="suggestion-text"></div>
           <div id="suggestionMeta" class="suggestion-meta"></div>
         </div>
 
         <div class="buttons">
-          <button class="primary-btn" id="mainButton">
-            what should i do?
-          </button>
-          <button class="secondary-btn" id="anotherButton">
-            nope, too hard
-          </button>
+          <button class="primary-btn" id="mainButton">what should i do?</button>
+          <button class="secondary-btn" id="anotherButton">nope, too hard</button>
         </div>
 
-        <div class="hint">
-          <span class="hint-dot"></span>
-          built for minimum effort: just click. no typing. no settings.
-        </div>
       </div>
     </div>
   </div>
 
   <script>
-  const coreSuggestions = [
-    {
-      text: "Tidy one small area you can see from where you sit for 3–5 minutes.",
-      meta: "low energy · quick win · future-you will be pleased"
-    },
-    {
-      text: "Reply to exactly one message that’s been sitting there.",
-      meta: "social maintenance · done in under 3 minutes"
-    },
-    {
-      text: "Open your job / project board and move just one thing forward.",
-      meta: "career nudge · tiny progress is still progress"
-    },
-    {
-      text: "Stand up, stretch your shoulders and upper back for 2–3 minutes.",
-      meta: "body reset · helps with posture and pain"
-    },
-    {
-      text: "Log your last meal or snack in your tracking app.",
-      meta: "health anchor · takes less than a minute"
-    },
-    {
-      text: "Drink a full glass of water slowly.",
-      meta: "simple regulation · brain and body both approve"
-    },
-    {
-      text: "Choose one task and set a 7-minute timer. Do only that.",
-      meta: "ADHD-friendly sprint · short enough to start"
-    },
-    {
-      text: "Write a 3-line check-in: how am i feeling, what do i need, what matters today?",
-      meta: "mini reflection · no overthinking"
-    },
-    {
-      text: "Go to a window or balcony and get 2 minutes of daylight.",
-      meta: "mood + circadian + tiny break"
-    },
-    {
-      text: "Delete or archive 5 things from your inbox or files.",
-      meta: "clutter clean-up · micro dose of control"
-    },
-    {
-      text: "Pick tomorrow’s first task and note it in one sentence.",
-      meta: "future-you support · makes tomorrow easier"
-    },
-    {
-      text: "Send one kind message to a friend you like but haven’t spoken to recently.",
-      meta: "social health · low effort connection"
+    const coreSuggestions = [
+      { text: "Tidy one small area you can see from where you sit for 3–5 minutes.", meta: "quick win" },
+      { text: "Reply to exactly one message.", meta: "social maintenance" },
+      { text: "Open your job or project board and move ONE thing forward.", meta: "tiny career nudge" },
+      { text: "Stretch your shoulders and upper back for 2 minutes.", meta: "pain relief" },
+      { text: "Log your last meal in Macrofactor.", meta: "micro health anchor" },
+      { text: "Drink a full glass of water slowly.", meta: "regulation · 30 seconds" },
+      { text: "Set a 7-minute timer. Do one thing.", meta: "ADHD-friendly sprint" },
+      { text: "Write a 3-line check-in.", meta: "mini reflection" },
+      { text: "Stand near a window for 1–2 minutes.", meta: "light reset" },
+      { text: "Archive or delete 5 things.", meta: "one-pixel tidy" },
+      { text: "Pick tomorrow’s first task.", meta: "future-you support" },
+      { text: "Send a kind message to someone.", meta: "connection" }
+    ];
+
+    const gentleSuggestions = [
+      { text: "Take 3 slow breaths. In for 4, out for 6.", meta: "nervous system reset" },
+      { text: "Sip a bit of water.", meta: "micro pause" },
+      { text: "Roll your shoulders once.", meta: "body reset" },
+      { text: "Look away from your screen for 20 seconds.", meta: "eye break" },
+      { text: "Put your phone on DND for 2 minutes.", meta: "soft boundary" },
+      { text: "Straighten one small thing near you.", meta: "1-second tidy" },
+      { text: "Think of one person you're grateful for.", meta: "tiny gratitude" },
+      { text: "Choose one task to care about for the next 10 minutes — no need to start.", meta: "soft focus" }
+    ];
+
+    const suggestionEl = document.getElementById("suggestion");
+    const suggestionMetaEl = document.getElementById("suggestionMeta");
+    const mainButton = document.getElementById("mainButton");
+    const anotherButton = document.getElementById("anotherButton");
+
+    let lastCore = -1;
+    let lastGentle = -1;
+
+    function randomIndex(arr, last) {
+      let i;
+      do { i = Math.floor(Math.random() * arr.length); }
+      while (i === last && arr.length > 1);
+      return i;
     }
-  ];
 
-  // Extra-gentle, “nope, too hard” pool
-  const gentleSuggestions = [
-    {
-      text: "Take 3 slow breaths. In for 4, out for 6.",
-      meta: "nervous system downshift · takes 30 seconds"
-    },
-    {
-      text: "Sip some water and just notice how your body feels for a moment.",
-      meta: "micro check-in · zero productivity pressure"
-    },
-    {
-      text: "Stand up, roll your shoulders a few times, then sit back down.",
-      meta: "body reset · under 1 minute"
-    },
-    {
-      text: "Look away from your screen and focus on something far away for 20 seconds.",
-      meta: "eye + brain break · ridiculously easy"
-    },
-    {
-      text: "Put your phone on do not disturb for the next 5 minutes.",
-      meta: "tiny boundary · you can always turn it back on"
-    },
-    {
-      text: "Straighten one small thing near you (a cushion, a cup, a stack of papers).",
-      meta: "one-pixel tidy · almost zero effort"
-    },
-    {
-      text: "Think of one person you’re grateful for today. That’s it.",
-      meta: "gratitude micro-dose · no journaling needed"
-    },
-    {
-      text: "Pick one task to care about for the next 10 minutes — even if you don’t start it yet.",
-      meta: "soft focus · pre-decision counts as progress"
+    function showCore() {
+      const i = randomIndex(coreSuggestions, lastCore);
+      lastCore = i;
+      suggestionEl.textContent = coreSuggestions[i].text;
+      suggestionMetaEl.textContent = coreSuggestions[i].meta;
     }
-  ];
 
-  const suggestionEl = document.getElementById("suggestion");
-  const suggestionMetaEl = document.getElementById("suggestionMeta");
-  const mainButton = document.getElementById("mainButton");
-  const anotherButton = document.getElementById("anotherButton");
+    function showGentle() {
+      const i = randomIndex(gentleSuggestions, lastGentle);
+      lastGentle = i;
+      suggestionEl.textContent = gentleSuggestions[i].text;
+      suggestionMetaEl.textContent = gentleSuggestions[i].meta + " · nope-mode activated";
+    }
 
-  let lastCoreIndex = -1;
-  let lastGentleIndex = -1;
+    mainButton.addEventListener("click", showCore);
+    anotherButton.addEventListener("click", showGentle);
 
-  function getRandomIndex(length, lastIndex) {
-    if (length === 0) return -1;
-    if (length === 1) return 0;
-
-    let index;
-    do {
-      index = Math.floor(Math.random() * length);
-    } while (index === lastIndex);
-
-    return index;
-  }
-
-  function showCoreSuggestion() {
-    const index = getRandomIndex(coreSuggestions.length, lastCoreIndex);
-    if (index === -1) return;
-
-    lastCoreIndex = index;
-    const s = coreSuggestions[index];
-    suggestionEl.textContent = s.text;
-    suggestionMetaEl.textContent = s.meta || "";
-  }
-
-  function showGentleSuggestion() {
-    const index = getRandomIndex(gle
-      ntleSuggestions.length, lastGentleIndex);
-    if (index === -1) return;
-
-    lastGentleIndex = index;
-    const s = gentleSuggestions[index];
-    suggestionEl.textContent = s.text;
-    suggestionMetaEl.textContent = (s.meta || "") + " · nope-mode activated";
-  }
-
-  mainButton.addEventListener("click", showCoreSuggestion);
-  anotherButton.addEventListener("click", showGentleSuggestion);
-
-  // show a normal suggestion on load
-  showCoreSuggestion();
-</script>
+    showCore();
+  </script>
 </body>
 </html>
