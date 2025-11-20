@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>What should I do now?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #020617;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.1);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #1e293b 0, #020617 55%);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", system-ui, sans-serif;
+      color: var(--text);
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      padding: 24px;
+    }
+
+    .card {
+      background: linear-gradient(135deg, #020617 0, #020617 55%, #030712 100%);
+      border-radius: 24px;
+      padding: 24px 20px 20px;
+      box-shadow:
+        0 18px 60px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glow {
+      position: absolute;
+      inset: -120px;
+      background:
+        radial-gradient(circle at top, rgba(56, 189, 248, 0.12), transparent 60%),
+        radial-gradient(circle at bottom, rgba(94, 234, 212, 0.12), transparent 55%);
+      opacity: 0.9;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.18);
+    }
+
+    h1 {
+      margin: 14px 0 4px;
+      font-size: 24px;
+      letter-spacing: -0.03em;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .suggestion-card {
+      margin: 10px 0 18px;
+      padding: 16px 14px;
+      border-radius: 18px;
+      background: radial-gradient(circle at top left, var(--accent-soft), #020617);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 88px;
+      justify-content: center;
+    }
+
+    .suggestion-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .suggestion-text {
+      font-size: 17px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .suggestion-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    button {
+      font-family: inherit;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 10px 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition:
+        transform 0.1s ease,
+        box-shadow 0.12s ease,
+        background 0.12s ease,
+        opacity 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .primary-btn {
+      flex: 1;
+      background: linear-gradient(135deg, #38bdf8, #22c55e);
+      color: #020617;
+      font-weight: 600;
+      box-shadow:
+        0 12px 30px rgba(56, 189, 248, 0.4),
+        0 0 0 1px rgba(15, 23, 42, 0.3);
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 14px 36px rgba(56, 189, 248, 0.45),
+        0 0 0 1px rgba(15, 23, 42, 0.4);
+    }
+
+    .primary-btn:active {
+      transform: translateY(0);
+      box-shadow:
+        0 8px 20px rgba(56, 189, 248, 0.3),
+        0 0 0 1px rgba(15, 23, 42, 0.4);
+    }
+
+    .secondary-btn {
+      padding-inline: 12px;
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--muted);
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 13px;
+    }
+
+    .secondary-btn:hover {
+      background: rgba(15, 23, 42, 1);
+      color: #e5e7eb;
+    }
+
+    .secondary-btn:active {
+      transform: translateY(0);
+      opacity: 0.9;
+    }
+
+    .hint {
+      margin-top: 14px;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.9;
+    }
+
+    .hint-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.9);
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 20px 16px 18px;
+      }
+
+      h1 {
+        font-size: 21px;
+      }
+
+      .suggestion-text {
+        font-size: 16px;
+      }
+
+      .buttons {
+        flex-direction: column;
+      }
+
+      .secondary-btn {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="card">
+      <div class="glow"></div>
+      <div class="card-inner">
+        <div class="tag">
+          <span class="tag-dot"></span>
+          tiny decision helper
+        </div>
+
+        <h1>what should i do now?</h1>
+        <p class="subtitle">
+          one small, reasonable suggestion at a time when your brain refuses to pick.
+        </p>
+
+        <div class="suggestion-card">
+          <div class="suggestion-label">next tiny step</div>
+          <div id="suggestion" class="suggestion-text">
+            click the button and let this page decide for you.
+          </div>
+          <div id="suggestionMeta" class="suggestion-meta"></div>
+        </div>
+
+        <div class="buttons">
+          <button class="primary-btn" id="mainButton">
+            what should i do?
+          </button>
+          <button class="secondary-btn" id="anotherButton">
+            another idea
+          </button>
+        </div>
+
+        <div class="hint">
+          <span class="hint-dot"></span>
+          built for minimum effort: just click. no typing. no settings.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const suggestions = [
+      {
+        text: "Tidy one small area you can see from where you sit for 3–5 minutes.",
+        meta: "low energy · quick win · future-you will be pleased"
+      },
+      {
+        text: "Reply to exactly one message that’s been sitting there.",
+        meta: "social maintenance · done in under 3 minutes"
+      },
+      {
+        text: "Open your job / project board and move just one thing forward.",
+        meta: "career nudge · tiny progress is still progress"
+      },
+      {
+        text: "Stand up, stretch your shoulders and upper back for 2 minutes.",
+        meta: "body reset · helps with posture and pain"
+      },
+      {
+        text: "Log your last meal or snack in your tracking app.",
+        meta: "health anchor · takes less than a minute"
+      },
+      {
+        text: "Drink a full glass of water slowly.",
+        meta: "simple regulation · brain and body both approve"
+      },
+      {
+        text: "Choose one task and set a 7-minute timer. Do only that.",
+        meta: "ADHD-friendly sprint · short enough to start"
+      },
+      {
+        text: "Write a 3-line check-in: how am i feeling, what do i need, what matters today?",
+        meta: "mini reflection · no overthinking"
+      },
+      {
+        text: "Go to a window or balcony and get 2 minutes of daylight.",
+        meta: "mood + circadian + tiny break"
+      },
+      {
+        text: "Delete or archive 5 things from your inbox or files.",
+        meta: "clutter clean-up · micro dose of control"
+      },
+      {
+        text: "Pick tomorrow’s first task and note it in one sentence.",
+        meta: "future-you support · makes tomorrow easier"
+      },
+      {
+        text: "Send one kind message to a friend you like but haven’t spoken to recently.",
+        meta: "social health · low effort connection"
+      }
+    ];
+
+    const suggestionEl = document.getElementById("suggestion");
+    const suggestionMetaEl = document.getElementById("suggestionMeta");
+    const mainButton = document.getElementById("mainButton");
+    const anotherButton = document.getElementById("anotherButton");
+
+    let lastIndex = -1;
+
+    function getRandomSuggestion() {
+      if (suggestions.length === 0) return null;
+      let index;
+      if (suggestions.length === 1) {
+        index = 0;
+      } else {
+        do {
+          index = Math.floor(Math.random() * suggestions.length);
+        } while (index === lastIndex);
+      }
+      lastIndex = index;
+      return suggestions[index];
+    }
+
+    function showNewSuggestion() {
+      const s = getRandomSuggestion();
+      if (!s) return;
+      suggestionEl.textContent = s.text;
+      suggestionMetaEl.textContent = s.meta || "";
+    }
+
+    mainButton.addEventListener("click", showNewSuggestion);
+    anotherButton.addEventListener("click", showNewSuggestion);
+
+    // optionally: show one immediately on load
+    showNewSuggestion();
+  </script>
+</body>
+</html>
