@@ -266,7 +266,7 @@
             what should i do?
           </button>
           <button class="secondary-btn" id="anotherButton">
-            another idea
+            nope, too hard
           </button>
         </div>
 
@@ -279,90 +279,139 @@
   </div>
 
   <script>
-    const suggestions = [
-      {
-        text: "Tidy one small area you can see from where you sit for 3–5 minutes.",
-        meta: "low energy · quick win · future-you will be pleased"
-      },
-      {
-        text: "Reply to exactly one message that’s been sitting there.",
-        meta: "social maintenance · done in under 3 minutes"
-      },
-      {
-        text: "Open your job / project board and move just one thing forward.",
-        meta: "career nudge · tiny progress is still progress"
-      },
-      {
-        text: "Stand up, stretch your shoulders and upper back for 2 minutes.",
-        meta: "body reset · helps with posture and pain"
-      },
-      {
-        text: "Log your last meal or snack in your tracking app.",
-        meta: "health anchor · takes less than a minute"
-      },
-      {
-        text: "Drink a full glass of water slowly.",
-        meta: "simple regulation · brain and body both approve"
-      },
-      {
-        text: "Choose one task and set a 7-minute timer. Do only that.",
-        meta: "ADHD-friendly sprint · short enough to start"
-      },
-      {
-        text: "Write a 3-line check-in: how am i feeling, what do i need, what matters today?",
-        meta: "mini reflection · no overthinking"
-      },
-      {
-        text: "Go to a window or balcony and get 2 minutes of daylight.",
-        meta: "mood + circadian + tiny break"
-      },
-      {
-        text: "Delete or archive 5 things from your inbox or files.",
-        meta: "clutter clean-up · micro dose of control"
-      },
-      {
-        text: "Pick tomorrow’s first task and note it in one sentence.",
-        meta: "future-you support · makes tomorrow easier"
-      },
-      {
-        text: "Send one kind message to a friend you like but haven’t spoken to recently.",
-        meta: "social health · low effort connection"
-      }
-    ];
-
-    const suggestionEl = document.getElementById("suggestion");
-    const suggestionMetaEl = document.getElementById("suggestionMeta");
-    const mainButton = document.getElementById("mainButton");
-    const anotherButton = document.getElementById("anotherButton");
-
-    let lastIndex = -1;
-
-    function getRandomSuggestion() {
-      if (suggestions.length === 0) return null;
-      let index;
-      if (suggestions.length === 1) {
-        index = 0;
-      } else {
-        do {
-          index = Math.floor(Math.random() * suggestions.length);
-        } while (index === lastIndex);
-      }
-      lastIndex = index;
-      return suggestions[index];
+  const coreSuggestions = [
+    {
+      text: "Tidy one small area you can see from where you sit for 3–5 minutes.",
+      meta: "low energy · quick win · future-you will be pleased"
+    },
+    {
+      text: "Reply to exactly one message that’s been sitting there.",
+      meta: "social maintenance · done in under 3 minutes"
+    },
+    {
+      text: "Open your job / project board and move just one thing forward.",
+      meta: "career nudge · tiny progress is still progress"
+    },
+    {
+      text: "Stand up, stretch your shoulders and upper back for 2–3 minutes.",
+      meta: "body reset · helps with posture and pain"
+    },
+    {
+      text: "Log your last meal or snack in your tracking app.",
+      meta: "health anchor · takes less than a minute"
+    },
+    {
+      text: "Drink a full glass of water slowly.",
+      meta: "simple regulation · brain and body both approve"
+    },
+    {
+      text: "Choose one task and set a 7-minute timer. Do only that.",
+      meta: "ADHD-friendly sprint · short enough to start"
+    },
+    {
+      text: "Write a 3-line check-in: how am i feeling, what do i need, what matters today?",
+      meta: "mini reflection · no overthinking"
+    },
+    {
+      text: "Go to a window or balcony and get 2 minutes of daylight.",
+      meta: "mood + circadian + tiny break"
+    },
+    {
+      text: "Delete or archive 5 things from your inbox or files.",
+      meta: "clutter clean-up · micro dose of control"
+    },
+    {
+      text: "Pick tomorrow’s first task and note it in one sentence.",
+      meta: "future-you support · makes tomorrow easier"
+    },
+    {
+      text: "Send one kind message to a friend you like but haven’t spoken to recently.",
+      meta: "social health · low effort connection"
     }
+  ];
 
-    function showNewSuggestion() {
-      const s = getRandomSuggestion();
-      if (!s) return;
-      suggestionEl.textContent = s.text;
-      suggestionMetaEl.textContent = s.meta || "";
+  // Extra-gentle, “nope, too hard” pool
+  const gentleSuggestions = [
+    {
+      text: "Take 3 slow breaths. In for 4, out for 6.",
+      meta: "nervous system downshift · takes 30 seconds"
+    },
+    {
+      text: "Sip some water and just notice how your body feels for a moment.",
+      meta: "micro check-in · zero productivity pressure"
+    },
+    {
+      text: "Stand up, roll your shoulders a few times, then sit back down.",
+      meta: "body reset · under 1 minute"
+    },
+    {
+      text: "Look away from your screen and focus on something far away for 20 seconds.",
+      meta: "eye + brain break · ridiculously easy"
+    },
+    {
+      text: "Put your phone on do not disturb for the next 5 minutes.",
+      meta: "tiny boundary · you can always turn it back on"
+    },
+    {
+      text: "Straighten one small thing near you (a cushion, a cup, a stack of papers).",
+      meta: "one-pixel tidy · almost zero effort"
+    },
+    {
+      text: "Think of one person you’re grateful for today. That’s it.",
+      meta: "gratitude micro-dose · no journaling needed"
+    },
+    {
+      text: "Pick one task to care about for the next 10 minutes — even if you don’t start it yet.",
+      meta: "soft focus · pre-decision counts as progress"
     }
+  ];
 
-    mainButton.addEventListener("click", showNewSuggestion);
-    anotherButton.addEventListener("click", showNewSuggestion);
+  const suggestionEl = document.getElementById("suggestion");
+  const suggestionMetaEl = document.getElementById("suggestionMeta");
+  const mainButton = document.getElementById("mainButton");
+  const anotherButton = document.getElementById("anotherButton");
 
-    // optionally: show one immediately on load
-    showNewSuggestion();
-  </script>
+  let lastCoreIndex = -1;
+  let lastGentleIndex = -1;
+
+  function getRandomIndex(length, lastIndex) {
+    if (length === 0) return -1;
+    if (length === 1) return 0;
+
+    let index;
+    do {
+      index = Math.floor(Math.random() * length);
+    } while (index === lastIndex);
+
+    return index;
+  }
+
+  function showCoreSuggestion() {
+    const index = getRandomIndex(coreSuggestions.length, lastCoreIndex);
+    if (index === -1) return;
+
+    lastCoreIndex = index;
+    const s = coreSuggestions[index];
+    suggestionEl.textContent = s.text;
+    suggestionMetaEl.textContent = s.meta || "";
+  }
+
+  function showGentleSuggestion() {
+    const index = getRandomIndex(gle
+      ntleSuggestions.length, lastGentleIndex);
+    if (index === -1) return;
+
+    lastGentleIndex = index;
+    const s = gentleSuggestions[index];
+    suggestionEl.textContent = s.text;
+    suggestionMetaEl.textContent = (s.meta || "") + " · nope-mode activated";
+  }
+
+  mainButton.addEventListener("click", showCoreSuggestion);
+  anotherButton.addEventListener("click", showGentleSuggestion);
+
+  // show a normal suggestion on load
+  showCoreSuggestion();
+</script>
 </body>
 </html>
